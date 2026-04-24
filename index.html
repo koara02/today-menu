@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>오늘의 점심 메뉴 추천</title>
+  <title>오늘의 점심 메뉴 추천 🌿</title>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    body { font-family: 'Noto Sans KR', sans-serif; }
+    body { font-family: 'Noto Sans KR', sans-serif; background-color: #f0ebe3; }
 
     @keyframes fadeInUp {
       from { opacity: 0; transform: translateY(20px); }
@@ -33,13 +33,18 @@
       from { width: 0%; }
       to   { width: 100%; }
     }
+    @keyframes leafSway {
+      0%, 100% { transform: rotate(-8deg) translateY(0); }
+      50%       { transform: rotate(8deg)  translateY(-6px); }
+    }
 
     .animate-fade-in-up { animation: fadeInUp 0.5s ease-out both; }
     .animate-float       { animation: float 3s ease-in-out infinite; }
     .animate-scale-in    { animation: scaleIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+    .animate-leaf        { animation: leafSway 3.5s ease-in-out infinite; }
 
     .gradient-title {
-      background: linear-gradient(135deg, #0f172a, #1e3a8a, #0c4a6e);
+      background: linear-gradient(135deg, #1a5c2a, #40916c, #2d6a4f);
       background-size: 200% auto;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -47,23 +52,32 @@
       animation: shimmer 5s linear infinite;
     }
 
-    /* 배경 블러 orbs */
+    /* 배경 orbs */
     .orb {
       position: fixed;
       border-radius: 50%;
       filter: blur(80px);
-      opacity: 0.25;
+      opacity: 0.18;
       pointer-events: none;
     }
 
-    /* 버튼 */
+    /* 장식 잎사귀 */
+    .deco-leaf {
+      position: fixed;
+      font-size: 1.8rem;
+      opacity: 0.18;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* 메인 버튼 */
     .btn-spin {
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      background: linear-gradient(135deg, #2d6a4f 0%, #52b788 100%);
       transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
     }
     .btn-spin:hover:not(:disabled) {
       transform: translateY(-3px) scale(1.02);
-      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.4);
+      box-shadow: 0 20px 40px rgba(45, 106, 79, 0.4);
     }
     .btn-spin:active:not(:disabled) {
       transform: translateY(0) scale(0.97);
@@ -73,18 +87,20 @@
       cursor: not-allowed;
     }
 
+    /* 다시 뽑기 버튼 */
     .btn-respin {
+      background: #fffdf8;
+      border: 2px solid #b7e4c7;
+      color: #2d6a4f;
       transition: transform 0.2s ease, background 0.2s ease;
     }
     .btn-respin:hover {
-      background: #f3f4f6;
+      background: #d8f3dc;
       transform: scale(1.02);
     }
 
-    /* 결과 카드 */
-    .result-card {
-      transition: background 0.6s ease;
-    }
+    /* 결과 카드 배경 전환 */
+    .result-card { transition: background 0.6s ease; }
 
     /* 컨페티 */
     .confetti-piece {
@@ -99,25 +115,41 @@
     .loading-bar-inner {
       height: 100%;
       border-radius: 999px;
-      background: linear-gradient(90deg, #667eea, #f093fb, #f5576c);
+      background: linear-gradient(90deg, #2d6a4f, #52b788, #95d5b2);
       animation: barFill 1.9s ease-out forwards;
+    }
+
+    /* AC 카드 공통 */
+    .ac-card {
+      background: #fffdf8;
+      border: 2px solid #d8e8d0;
     }
   </style>
 </head>
-<body class="bg-gray-50 text-gray-900 min-h-screen overflow-x-hidden">
+<body class="min-h-screen overflow-x-hidden">
 
   <!-- 배경 orbs -->
-  <div class="orb w-96 h-96 bg-slate-300 -top-24 -right-24"></div>
-  <div class="orb w-80 h-80 bg-blue-200 -bottom-20 -left-20"></div>
-  <div class="orb w-64 h-64 bg-slate-200 top-1/2 left-1/2 -translate-x-1/2"></div>
+  <div class="orb w-96 h-96 -top-24 -right-24"   style="background:#74c69d;"></div>
+  <div class="orb w-80 h-80 -bottom-20 -left-20"  style="background:#90e0ef;"></div>
+  <div class="orb w-72 h-72 top-1/2 left-1/3"     style="background:#a7c957;"></div>
+
+  <!-- 장식 잎사귀 (고정 배치) -->
+  <span class="deco-leaf animate-leaf" style="top:8%; left:4%; animation-delay:0s;">🍃</span>
+  <span class="deco-leaf animate-leaf" style="top:18%; right:5%; animation-delay:0.6s;">🌿</span>
+  <span class="deco-leaf animate-leaf" style="top:45%; left:3%; animation-delay:1.2s;">🌸</span>
+  <span class="deco-leaf animate-leaf" style="bottom:22%; right:5%; animation-delay:0.3s;">⭐</span>
+  <span class="deco-leaf animate-leaf" style="bottom:10%; left:6%; animation-delay:0.9s;">🍀</span>
+  <span class="deco-leaf animate-leaf" style="top:70%; right:4%; animation-delay:1.5s;">🌾</span>
 
   <main class="relative max-w-sm mx-auto px-5 pt-14 pb-20">
 
     <!-- ── 헤더 ── -->
     <header class="text-center mb-10 animate-fade-in-up">
-      <div class="text-6xl mb-5 animate-float select-none">🍱</div>
+      <div class="text-6xl mb-5 animate-float select-none">🏝️</div>
       <h1 class="text-5xl font-black mb-3 gradient-title">오늘의 점심</h1>
-      <p class="text-gray-400 text-sm tracking-widest uppercase font-medium">Lunch Recommendation</p>
+      <p class="text-sm font-semibold tracking-widest uppercase" style="color:#74c69d;">
+        마을 식당 추천 메뉴 🍃
+      </p>
     </header>
 
     <!-- ── 카드 영역 ── -->
@@ -125,23 +157,23 @@
 
       <!-- 빈 상태 -->
       <div id="emptyCard" class="animate-fade-in-up">
-        <div class="bg-white rounded-3xl p-10 text-center shadow-lg border border-gray-100">
-          <div class="text-5xl mb-4">🎲</div>
-          <p class="text-gray-400 text-base leading-relaxed">
-            아래 버튼을 눌러<br>오늘의 메뉴를 뽑아보세요!
+        <div class="ac-card rounded-3xl p-10 text-center shadow-md">
+          <div class="text-5xl mb-4">🌿</div>
+          <p class="text-base leading-relaxed" style="color:#8a7a65;">
+            버튼을 눌러<br>오늘의 메뉴를 골라봐요!
           </p>
         </div>
       </div>
 
       <!-- 로딩 상태 (숨김) -->
       <div id="loadingCard" class="hidden">
-        <div class="bg-white rounded-3xl p-8 text-center shadow-lg border border-gray-100">
-          <div id="loadingEmoji" class="text-5xl mb-4 animate-float">🤔</div>
-          <div class="text-xl font-bold text-gray-700 mb-1 h-8 overflow-hidden">
+        <div class="ac-card rounded-3xl p-8 text-center shadow-md">
+          <div id="loadingEmoji" class="text-5xl mb-4 animate-float">🌿</div>
+          <div class="text-xl font-bold mb-1 h-8 overflow-hidden" style="color:#2d5a3e;">
             <span id="slotText" class="block transition-all duration-75"></span>
           </div>
-          <p class="text-gray-400 text-sm mb-5">오늘의 메뉴를 고르는 중…</p>
-          <div class="bg-gray-100 rounded-full h-2 overflow-hidden">
+          <p class="text-sm mb-5" style="color:#8a9a80;">마을 주민에게 물어보는 중…</p>
+          <div id="loadingBarWrap" class="rounded-full h-2 overflow-hidden" style="background:#dde8d8;">
             <div class="loading-bar-inner"></div>
           </div>
         </div>
@@ -164,22 +196,22 @@
     <div class="space-y-3">
       <button id="spinBtn" onclick="startSpin()"
         class="btn-spin w-full text-white font-bold text-xl py-5 rounded-2xl shadow-lg">
-        🎰 &nbsp;메뉴 뽑기!
+        🍃 &nbsp;메뉴 뽑기!
       </button>
 
       <button id="reSpinBtn" onclick="startSpin()"
-        class="btn-respin hidden w-full bg-white text-gray-600 font-medium text-base py-4 rounded-2xl shadow border border-gray-200">
-        🔄 &nbsp;다시 뽑기
+        class="btn-respin hidden w-full font-medium text-base py-4 rounded-2xl shadow">
+        🌿 &nbsp;다시 뽑기
       </button>
     </div>
 
     <!-- ── 카테고리 힌트 ── -->
     <footer class="mt-10 flex flex-wrap gap-2 justify-center animate-fade-in-up">
-      <span class="bg-white px-3 py-1 rounded-full text-sm text-gray-400 shadow-sm border border-gray-100">🍚 한식</span>
-      <span class="bg-white px-3 py-1 rounded-full text-sm text-gray-400 shadow-sm border border-gray-100">🍜 중식</span>
-      <span class="bg-white px-3 py-1 rounded-full text-sm text-gray-400 shadow-sm border border-gray-100">🍣 일식</span>
-      <span class="bg-white px-3 py-1 rounded-full text-sm text-gray-400 shadow-sm border border-gray-100">🍕 양식</span>
-      <span class="bg-white px-3 py-1 rounded-full text-sm text-gray-400 shadow-sm border border-gray-100">🌮 기타</span>
+      <span class="px-3 py-1 rounded-full text-sm shadow-sm" style="background:#fffdf8;color:#5a7a5a;border:1.5px solid #c8dcc0;">🍚 한식</span>
+      <span class="px-3 py-1 rounded-full text-sm shadow-sm" style="background:#fffdf8;color:#5a7a5a;border:1.5px solid #c8dcc0;">🍜 중식</span>
+      <span class="px-3 py-1 rounded-full text-sm shadow-sm" style="background:#fffdf8;color:#5a7a5a;border:1.5px solid #c8dcc0;">🍣 일식</span>
+      <span class="px-3 py-1 rounded-full text-sm shadow-sm" style="background:#fffdf8;color:#5a7a5a;border:1.5px solid #c8dcc0;">🍕 양식</span>
+      <span class="px-3 py-1 rounded-full text-sm shadow-sm" style="background:#fffdf8;color:#5a7a5a;border:1.5px solid #c8dcc0;">🌮 기타</span>
     </footer>
 
   </main>
@@ -187,34 +219,34 @@
   <script>
     // ── 음식 데이터 ──────────────────────────────────────────────────────
     const FOODS = [
-      { name: '김치찌개',  emoji: '🍲', category: '한식',    desc: '칼칼하고 깊은 국민 찌개. 흰 쌀밥이 저절로 생각나요.',      tags: ['매콤', '국물', '든든'],     gradient: 'linear-gradient(135deg,#7f1d1d,#b91c1c)' },
-      { name: '된장찌개',  emoji: '🥘', category: '한식',    desc: '구수하고 정겨운 한국의 소울푸드. 엄마 맛.',                tags: ['구수한', '건강', '집밥'],    gradient: 'linear-gradient(135deg,#451a03,#92400e)' },
-      { name: '비빔밥',    emoji: '🥗', category: '한식',    desc: '알록달록 영양 가득! 쓱쓱 비벼먹으면 세상 행복.',          tags: ['건강', '채소', '한식'],     gradient: 'linear-gradient(135deg,#14532d,#166534)' },
-      { name: '삼겹살',    emoji: '🥩', category: '한식',    desc: '불 위에서 지글지글. 소주 한 잔이 저절로 생각나요.',        tags: ['구이', '회식', '야식'],     gradient: 'linear-gradient(135deg,#7c2d12,#c2410c)' },
-      { name: '냉면',      emoji: '🍜', category: '한식',    desc: '쫄깃한 면발과 시원한 육수. 여름의 완성.',                 tags: ['시원한', '여름', '면'],     gradient: 'linear-gradient(135deg,#0c4a6e,#0369a1)' },
-      { name: '순대국밥',  emoji: '🍲', category: '한식',    desc: '뚝배기 안에 담긴 진짜 한국의 맛. 해장엔 국밥이지.',       tags: ['해장', '든든', '국밥'],     gradient: 'linear-gradient(135deg,#422006,#78350f)' },
-      { name: '족발',      emoji: '🐷', category: '한식',    desc: '쫄깃쫄깃! 깻잎에 싸 먹으면 입이 즐거워요.',             tags: ['안주', '야식', '쫄깃'],     gradient: 'linear-gradient(135deg,#3b0764,#6d28d9)' },
-      { name: '불고기',    emoji: '🍖', category: '한식',    desc: '달콤하고 부드러운 소불고기. 온 가족이 좋아해요.',          tags: ['달콤', '부드러운', '가족'], gradient: 'linear-gradient(135deg,#7c2d12,#ea580c)' },
-      { name: '치킨',      emoji: '🍗', category: '패스트푸드', desc: '국민 야식 1위! 오늘은 치킨 데이 선포.',              tags: ['야식', '배달', '치맥'],     gradient: 'linear-gradient(135deg,#78350f,#b45309)' },
-      { name: '피자',      emoji: '🍕', category: '양식',    desc: '쭉 늘어나는 치즈의 유혹에 굴복하세요.',                  tags: ['배달', '모임', '치즈'],     gradient: 'linear-gradient(135deg,#7f1d1d,#b91c1c)' },
-      { name: '파스타',    emoji: '🍝', category: '양식',    desc: '토마토 or 크림, 오늘의 선택은? 어떤 것도 정답이에요.',    tags: ['양식', '데이트', '분위기'], gradient: 'linear-gradient(135deg,#422006,#713f12)' },
-      { name: '햄버거',    emoji: '🍔', category: '패스트푸드', desc: '두 손으로 잡기도 벅찬 두툼한 패티. 오늘은 풀오픈.',   tags: ['간단', '빠른', '미국식'],   gradient: 'linear-gradient(135deg,#1c1917,#44403c)' },
-      { name: '라멘',      emoji: '🍜', category: '일식',    desc: '진한 국물 한 모금에 피로가 싹 풀려요.',                  tags: ['국물', '면', '일식'],       gradient: 'linear-gradient(135deg,#1e1b4b,#3730a3)' },
-      { name: '초밥',      emoji: '🍣', category: '일식',    desc: '오늘은 좀 특별하게. 나를 위한 작은 사치.',               tags: ['고급', '신선', '일식'],     gradient: 'linear-gradient(135deg,#0f172a,#1e40af)' },
-      { name: '우동',      emoji: '🍵', category: '일식',    desc: '따뜻하고 부드러운 국물. 속이 편안해지는 한 그릇.',        tags: ['따뜻한', '부드러운', '면'], gradient: 'linear-gradient(135deg,#0c4a6e,#075985)' },
-      { name: '돈까스',    emoji: '🍱', category: '일식',    desc: '바삭한 튀김옷과 부드러운 고기. 소스를 듬뿍 뿌려요.',      tags: ['바삭', '든든', '일식'],     gradient: 'linear-gradient(135deg,#27272a,#52525b)' },
-      { name: '짜장면',    emoji: '🍜', category: '중식',    desc: '검은 소스가 면을 만나는 황금 조합. 짜장 아니면 짬뽕.',    tags: ['중식', '배달', '고전'],     gradient: 'linear-gradient(135deg,#18181b,#3f3f46)' },
-      { name: '짬뽕',      emoji: '🦐', category: '중식',    desc: '칼칼한 빨간 국물이 속을 확 풀어줘요.',                   tags: ['매운', '국물', '중식'],     gradient: 'linear-gradient(135deg,#7f1d1d,#991b1b)' },
-      { name: '마라탕',    emoji: '🔥', category: '중식',    desc: '마라의 세계에 발을 들이면 돌아올 수 없어요. 중독 주의!',  tags: ['매운', '중독', '트렌디'],   gradient: 'linear-gradient(135deg,#450a0a,#7f1d1d)' },
-      { name: '쌀국수',    emoji: '🍜', category: '베트남',  desc: '가볍고 깔끔하게. 라임 한 조각이 포인트!',               tags: ['가벼운', '아시안', '국물'], gradient: 'linear-gradient(135deg,#064e3b,#065f46)' },
-      { name: '카레',      emoji: '🍛', category: '인도·일식', desc: '향긋한 향신료가 가득! 밥도둑 메뉴 1순위.',            tags: ['향긋한', '든든', '간단'],   gradient: 'linear-gradient(135deg,#713f12,#92400e)' },
-      { name: '타코',      emoji: '🌮', category: '멕시칸',  desc: '살사 소스와 아보카도의 조화. 이색적인 점심으로 딱.',      tags: ['이색', '멕시칸', '가벼운'], gradient: 'linear-gradient(135deg,#14532d,#15803d)' },
-      { name: '샐러드',    emoji: '🥗', category: '건강식',  desc: '오늘만큼은 건강하게! 몸이 고마워하는 선택.',             tags: ['건강', '가벼운', '다이어트'], gradient: 'linear-gradient(135deg,#052e16,#14532d)' },
-      { name: '떡볶이',    emoji: '🌶️', category: '분식',   desc: '매콤달콤 쫄깃쫄깃! 어릴 때부터 우리 곁에 있던 그 맛.',  tags: ['매콤', '분식', '간식'],     gradient: 'linear-gradient(135deg,#7f1d1d,#b91c1c)' },
+      { name: '김치찌개',  emoji: '🍲', category: '한식',      desc: '칼칼하고 깊은 국민 찌개. 흰 쌀밥이 저절로 생각나요.',      tags: ['매콤', '국물', '든든'],       gradient: 'linear-gradient(135deg,#9b2335,#c0392b)' },
+      { name: '된장찌개',  emoji: '🥘', category: '한식',      desc: '구수하고 정겨운 한국의 소울푸드. 엄마 맛.',                tags: ['구수한', '건강', '집밥'],      gradient: 'linear-gradient(135deg,#6b4226,#8b5e3c)' },
+      { name: '비빔밥',    emoji: '🥗', category: '한식',      desc: '알록달록 영양 가득! 쓱쓱 비벼먹으면 세상 행복.',          tags: ['건강', '채소', '한식'],       gradient: 'linear-gradient(135deg,#2d6a4f,#52b788)' },
+      { name: '삼겹살',    emoji: '🥩', category: '한식',      desc: '불 위에서 지글지글. 소주 한 잔이 저절로 생각나요.',        tags: ['구이', '회식', '야식'],       gradient: 'linear-gradient(135deg,#8b3a0f,#bf5a2f)' },
+      { name: '냉면',      emoji: '🍜', category: '한식',      desc: '쫄깃한 면발과 시원한 육수. 여름의 완성.',                 tags: ['시원한', '여름', '면'],       gradient: 'linear-gradient(135deg,#1a4a7a,#2d7dd2)' },
+      { name: '순대국밥',  emoji: '🍲', category: '한식',      desc: '뚝배기 안에 담긴 진짜 한국의 맛. 해장엔 국밥이지.',       tags: ['해장', '든든', '국밥'],       gradient: 'linear-gradient(135deg,#4a2810,#7a4a20)' },
+      { name: '족발',      emoji: '🐷', category: '한식',      desc: '쫄깃쫄깃! 깻잎에 싸 먹으면 입이 즐거워요.',             tags: ['안주', '야식', '쫄깃'],       gradient: 'linear-gradient(135deg,#4a2080,#6a40a0)' },
+      { name: '불고기',    emoji: '🍖', category: '한식',      desc: '달콤하고 부드러운 소불고기. 온 가족이 좋아해요.',          tags: ['달콤', '부드러운', '가족'],   gradient: 'linear-gradient(135deg,#8b3a1a,#bf5a2a)' },
+      { name: '치킨',      emoji: '🍗', category: '패스트푸드', desc: '국민 야식 1위! 오늘은 치킨 데이 선포.',                  tags: ['야식', '배달', '치맥'],       gradient: 'linear-gradient(135deg,#7a5010,#a07020)' },
+      { name: '피자',      emoji: '🍕', category: '양식',      desc: '쭉 늘어나는 치즈의 유혹에 굴복하세요.',                  tags: ['배달', '모임', '치즈'],       gradient: 'linear-gradient(135deg,#8b2020,#b03030)' },
+      { name: '파스타',    emoji: '🍝', category: '양식',      desc: '토마토 or 크림, 오늘의 선택은? 어떤 것도 정답이에요.',    tags: ['양식', '데이트', '분위기'],   gradient: 'linear-gradient(135deg,#6b4a20,#8b6a30)' },
+      { name: '햄버거',    emoji: '🍔', category: '패스트푸드', desc: '두 손으로 잡기도 벅찬 두툼한 패티. 오늘은 풀오픈.',       tags: ['간단', '빠른', '미국식'],     gradient: 'linear-gradient(135deg,#2a3a2a,#4a5a3a)' },
+      { name: '라멘',      emoji: '🍜', category: '일식',      desc: '진한 국물 한 모금에 피로가 싹 풀려요.',                  tags: ['국물', '면', '일식'],         gradient: 'linear-gradient(135deg,#1a2a6a,#2a4a9e)' },
+      { name: '초밥',      emoji: '🍣', category: '일식',      desc: '오늘은 좀 특별하게. 나를 위한 작은 사치.',               tags: ['고급', '신선', '일식'],       gradient: 'linear-gradient(135deg,#0a1a4a,#1a3a8a)' },
+      { name: '우동',      emoji: '🍵', category: '일식',      desc: '따뜻하고 부드러운 국물. 속이 편안해지는 한 그릇.',        tags: ['따뜻한', '부드러운', '면'],   gradient: 'linear-gradient(135deg,#1a3050,#2a5080)' },
+      { name: '돈까스',    emoji: '🍱', category: '일식',      desc: '바삭한 튀김옷과 부드러운 고기. 소스를 듬뿍 뿌려요.',      tags: ['바삭', '든든', '일식'],       gradient: 'linear-gradient(135deg,#302a20,#504030)' },
+      { name: '짜장면',    emoji: '🍜', category: '중식',      desc: '검은 소스가 면을 만나는 황금 조합. 짜장 아니면 짬뽕.',    tags: ['중식', '배달', '고전'],       gradient: 'linear-gradient(135deg,#1a1a18,#343430)' },
+      { name: '짬뽕',      emoji: '🦐', category: '중식',      desc: '칼칼한 빨간 국물이 속을 확 풀어줘요.',                   tags: ['매운', '국물', '중식'],       gradient: 'linear-gradient(135deg,#7a1010,#9a2020)' },
+      { name: '마라탕',    emoji: '🔥', category: '중식',      desc: '마라의 세계에 발을 들이면 돌아올 수 없어요. 중독 주의!',  tags: ['매운', '중독', '트렌디'],     gradient: 'linear-gradient(135deg,#400808,#700010)' },
+      { name: '쌀국수',    emoji: '🍜', category: '베트남',    desc: '가볍고 깔끔하게. 라임 한 조각이 포인트!',               tags: ['가벼운', '아시안', '국물'],   gradient: 'linear-gradient(135deg,#0a3a28,#0a5a40)' },
+      { name: '카레',      emoji: '🍛', category: '인도·일식', desc: '향긋한 향신료가 가득! 밥도둑 메뉴 1순위.',              tags: ['향긋한', '든든', '간단'],     gradient: 'linear-gradient(135deg,#5a3008,#8a5010)' },
+      { name: '타코',      emoji: '🌮', category: '멕시칸',   desc: '살사 소스와 아보카도의 조화. 이색적인 점심으로 딱.',      tags: ['이색', '멕시칸', '가벼운'],   gradient: 'linear-gradient(135deg,#1a4008,#2a6010)' },
+      { name: '샐러드',    emoji: '🥗', category: '건강식',   desc: '오늘만큼은 건강하게! 몸이 고마워하는 선택.',             tags: ['건강', '가벼운', '다이어트'], gradient: 'linear-gradient(135deg,#082808,#104010)' },
+      { name: '떡볶이',    emoji: '🌶️', category: '분식',     desc: '매콤달콤 쫄깃쫄깃! 어릴 때부터 우리 곁에 있던 그 맛.',  tags: ['매콤', '분식', '간식'],       gradient: 'linear-gradient(135deg,#8b1a1a,#b02020)' },
     ];
 
-    const LOADING_EMOJIS = ['🤔', '🧐', '😋', '🍽️', '🎯', '✨', '🌀', '🎲'];
-    const CONFETTI_COLORS = ['#f093fb','#f5576c','#667eea','#764ba2','#fda085','#84fab0','#f6d365','#a1c4fd'];
+    const LOADING_EMOJIS = ['🌿', '🍃', '🌸', '🌻', '🍄', '🦋', '🌾', '⭐'];
+    const CONFETTI_COLORS = ['#74c69d','#52b788','#2d6a4f','#a7c957','#95d5b2','#d8f3dc','#b7e4c7','#40916c'];
 
     let isSpinning = false;
 
@@ -231,11 +263,9 @@
       document.getElementById('resultName').textContent     = food.name;
       document.getElementById('resultCategory').textContent = food.category;
       document.getElementById('resultDesc').textContent     = food.desc;
-
       document.getElementById('resultTags').innerHTML = food.tags
         .map(t => `<span class="bg-white/20 text-white text-xs px-3 py-1 rounded-full">#${t}</span>`)
         .join('');
-
       document.querySelector('.result-card').style.background = food.gradient;
     }
 
@@ -244,9 +274,8 @@
       const slotText     = document.getElementById('slotText');
       const loadingEmoji = document.getElementById('loadingEmoji');
       let emojiIdx = 0;
-
       return setInterval(() => {
-        slotText.textContent = FOODS[Math.floor(Math.random() * FOODS.length)].name;
+        slotText.textContent     = FOODS[Math.floor(Math.random() * FOODS.length)].name;
         loadingEmoji.textContent = LOADING_EMOJIS[emojiIdx % LOADING_EMOJIS.length];
         emojiIdx++;
       }, 90);
@@ -260,12 +289,12 @@
           el.className = 'confetti-piece';
           const size = Math.random() * 9 + 6;
           Object.assign(el.style, {
-            left:             Math.random() * 100 + 'vw',
-            top:              '-20px',
-            width:            size + 'px',
-            height:           size + 'px',
-            background:       CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)],
-            borderRadius:     Math.random() > 0.5 ? '50%' : '3px',
+            left:              Math.random() * 100 + 'vw',
+            top:               '-20px',
+            width:             size + 'px',
+            height:            size + 'px',
+            background:        CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)],
+            borderRadius:      Math.random() > 0.5 ? '50%' : '3px',
             animationDuration: (Math.random() * 1.4 + 1.2) + 's',
           });
           document.body.appendChild(el);
@@ -281,14 +310,11 @@
 
       const spinBtn   = document.getElementById('spinBtn');
       const reSpinBtn = document.getElementById('reSpinBtn');
-      spinBtn.disabled = true;
+      spinBtn.disabled    = true;
       spinBtn.textContent = '🌀  고르는 중…';
 
       showOnly('loadingCard');
-
-      // 로딩 바 재시작을 위해 엘리먼트 교체
-      const barWrap = document.querySelector('.bg-gray-100.rounded-full');
-      barWrap.innerHTML = '<div class="loading-bar-inner"></div>';
+      document.getElementById('loadingBarWrap').innerHTML = '<div class="loading-bar-inner"></div>';
 
       const slotInterval = startSlot();
 
@@ -299,8 +325,8 @@
         renderResult(food);
         showOnly('resultCard');
 
-        spinBtn.disabled = false;
-        spinBtn.textContent = '🎰  메뉴 뽑기!';
+        spinBtn.disabled    = false;
+        spinBtn.textContent = '🍃  메뉴 뽑기!';
         reSpinBtn.classList.remove('hidden');
         isSpinning = false;
 
